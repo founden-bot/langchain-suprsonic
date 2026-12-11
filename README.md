@@ -23,7 +23,7 @@ result = load_source_page.invoke({"url": "https://www.python.org/downloads/"})
 print(result["data"]["title"], result["request_id"], result["credits_used"])
 ```
 
-For recurring production requests, sign in to the same account and [choose a plan with API credits](https://suprsonic.ai/plans?utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader). Once the plan is active, rerun the command with the same key. Check the request and its credit charge in your API dashboard.
+For recurring production requests, add credits to the same account once, with no subscription, and they never expire: [$9 for 500 credits](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader) or [$25 for 2,000](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader) (each link opens checkout after you sign in), or [choose a monthly plan](https://suprsonic.ai/plans?utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader). Then rerun the command with the same key. Check the request and its credit charge in your API dashboard.
 
 ## Find official release notes for an update monitor
 
@@ -44,6 +44,6 @@ for source in result["data"].get("organic_results", []):
     print(source["title"], source["url"])
 ```
 
-[Choose a plan with API credits](https://suprsonic.ai/plans?utm_source=langchain&utm_medium=example&utm_campaign=release-note-search) when you are ready to run this on a schedule. Keep the same key in your deployment's secret manager.
+When you are ready to run this on a schedule, add credits once ([$9 for 500](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=langchain&utm_medium=example&utm_campaign=release-note-search), [$25 for 2,000](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=langchain&utm_medium=example&utm_campaign=release-note-search), or a [$25 balance priced per 1,000 searches](https://suprsonic.ai/get-api-key?buy_pack=balance_25&utm_source=langchain&utm_medium=example&utm_campaign=release-note-search)) or [choose a monthly plan](https://suprsonic.ai/plans?utm_source=langchain&utm_medium=example&utm_campaign=release-note-search). Keep the same key in your deployment's secret manager.
 
 Both factories return a LangChain `StructuredTool` you can add to an existing agent's `tools` list. Each invocation makes one API request. See the [Suprsonic API reference](https://suprsonic.ai/docs/api) for current modes, credit costs, and error details.
