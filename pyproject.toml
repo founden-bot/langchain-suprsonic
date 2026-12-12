@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langchain-suprsonic"
-version = "0.1.1"
+version = "0.1.2"
 description = "Load source pages and find official updates with Suprsonic tools for LangChain."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-dependencies = ["langchain-core>=1,<2", "suprsonic>=0.3.3,<1"]
+dependencies = ["langchain-core>=1,<2", "suprsonic>=0.3.7,<1"]
 
 [project.urls]
 Homepage = "https://suprsonic.ai"
