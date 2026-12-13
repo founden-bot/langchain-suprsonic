@@ -1,6 +1,6 @@
 # Suprsonic tools for LangChain
 
-Load source pages for a documentation assistant, or find official release notes for a recurring software update check. Both examples make a real Suprsonic request using your own API key. You can run them without a language model.
+One Suprsonic API key and one non-expiring credit balance pay for web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (text to speech), image generation, tech stack lookups, and B2B company/email enrichment. Load source pages, run multi-modal media workflows, or qualify B2B leads from one key without juggling separate vendor subscriptions.
 
 ## Load a source page for a documentation assistant
 
@@ -46,4 +46,11 @@ for source in result["data"].get("organic_results", []):
 
 When you are ready to run this on a schedule, add credits once ([$9 for 500](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=langchain&utm_medium=example&utm_campaign=release-note-search), [$25 for 2,000](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=langchain&utm_medium=example&utm_campaign=release-note-search), or a [$25 balance priced per 1,000 searches](https://suprsonic.ai/get-api-key?buy_pack=balance_25&utm_source=langchain&utm_medium=example&utm_campaign=release-note-search)) or [choose a monthly plan](https://suprsonic.ai/plans?utm_source=langchain&utm_medium=example&utm_campaign=release-note-search). Keep the same key in your deployment's secret manager.
 
-Both factories return a LangChain `StructuredTool` you can add to an existing agent's `tools` list. Each invocation makes one API request. Runnable scripts live in [`examples/`](https://github.com/founden-bot/langchain-suprsonic/tree/main/examples) (`source_page_loader.py` and `release_notes_monitor.py`). See the [Suprsonic API reference](https://suprsonic.ai/docs/api) for current modes, credit costs, and error details.
+Both factories return a LangChain `StructuredTool` you can add to an existing agent's `tools` list. Each invocation makes one API request. Runnable workflow templates live in [`examples/`](https://github.com/founden-bot/langchain-suprsonic/tree/main/examples):
+
+- [`source_page_loader.py`](https://github.com/founden-bot/langchain-suprsonic/blob/main/examples/source_page_loader.py): scrape any public page as clean Markdown.
+- [`release_notes_monitor.py`](https://github.com/founden-bot/langchain-suprsonic/blob/main/examples/release_notes_monitor.py): search official release notes and load the top result.
+- [`multimodal_research_and_media_workflow.py`](https://github.com/founden-bot/langchain-suprsonic/blob/main/examples/multimodal_research_and_media_workflow.py): full LangChain `StructuredTool` workflow combining web search, page scraping, audio/YouTube transcription, voice (TTS), and image generation on one API key.
+- [`b2b_lead_and_tech_audit_workflow.py`](https://github.com/founden-bot/langchain-suprsonic/blob/main/examples/b2b_lead_and_tech_audit_workflow.py): full LangChain `StructuredTool` pipeline for Google Maps local leads, company enrichment, website tech-stack audit, and email verification on one API key.
+
+See the [Suprsonic API reference](https://suprsonic.ai/docs/api) for current modes, credit costs, and error details.
