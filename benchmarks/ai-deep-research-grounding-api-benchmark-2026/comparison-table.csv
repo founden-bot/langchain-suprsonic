@@ -1,0 +1,4 @@
+provider,pricing_model,price_per_1k,monthly_minimum,failed_call_cost,unified_multimodal
+Suprsonic (/v1/search mode=ai),"Non-expiring credit packs ($9-$2,500)",2 credits / call (down to $0.018/call on $99 pack),$0,$0,Yes (Search + Scrape + Media)
+Suprsonic (/v1/search mode=serp),Prepaid balance or credit packs,$3.00 / 1k (volume balance) or 1 credit,$0,$0,Yes (Search + Scrape + Media)
+Fragmented AI Search + Scraper Pair,2 separate monthly API plans,$5 to $15 / 1k combined,$40 to $150 / mo,Varies by vendor,"No (2 keys, 2 bills)"

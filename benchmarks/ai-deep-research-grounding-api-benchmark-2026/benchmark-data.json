@@ -1,0 +1,49 @@
+{
+  "benchmark_id": "ai-deep-research-grounding-api-benchmark-2026",
+  "title": "2026-2027 AI Search & Deep Research Grounding API Benchmark",
+  "category": "AI Search & RAG Grounding",
+  "measured_at_utc": "2026-12-13T01:45:00Z",
+  "suprsonic_endpoint": "POST https://suprsonic.ai/v1/search (mode=ai) & /v1/research",
+  "live_measurement": {
+    "provider_response_time_ms": 6244,
+    "end_to_end_wall_ms": 8437,
+    "request_id": "req_5ce8322d7e6f4038",
+    "credits_used": 2,
+    "failed_call_cost_usd": 0.0
+  },
+  "volume_pricing": "2 credits per AI answer / 1 credit per SERP query",
+  "plain_english_credits": "One Suprsonic API key and one non-expiring credit balance cover web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (TTS), image generation, website screenshots, tech stack/WHOIS, and B2B company/email enrichment.",
+  "comparison": [
+    {
+      "provider": "Suprsonic (/v1/search mode=ai)",
+      "pricing_model": "Non-expiring credit packs ($9-$2,500)",
+      "price_per_1k": "2 credits / call (down to $0.018/call on $99 pack)",
+      "monthly_minimum": "$0",
+      "failed_call_cost": "$0",
+      "unified_multimodal": "Yes (Search + Scrape + Media)"
+    },
+    {
+      "provider": "Suprsonic (/v1/search mode=serp)",
+      "pricing_model": "Prepaid balance or credit packs",
+      "price_per_1k": "$3.00 / 1k (volume balance) or 1 credit",
+      "monthly_minimum": "$0",
+      "failed_call_cost": "$0",
+      "unified_multimodal": "Yes (Search + Scrape + Media)"
+    },
+    {
+      "provider": "Fragmented AI Search + Scraper Pair",
+      "pricing_model": "2 separate monthly API plans",
+      "price_per_1k": "$5 to $15 / 1k combined",
+      "monthly_minimum": "$40 to $150 / mo",
+      "failed_call_cost": "Varies by vendor",
+      "unified_multimodal": "No (2 keys, 2 bills)"
+    }
+  ],
+  "links": {
+    "get_api_key": "https://suprsonic.ai/get-api-key?utm_source=benchmarks&utm_medium=github&utm_campaign=ai-deep-research-grounding-api-benchmark-2026",
+    "plans": "https://suprsonic.ai/plans?utm_source=benchmarks&utm_medium=github&utm_campaign=ai-deep-research-grounding-api-benchmark-2026",
+    "buy_99_pack": "https://suprsonic.ai/app/api?buy_pack=pro_99",
+    "buy_250_pack": "https://suprsonic.ai/app/api?buy_pack=volume_250",
+    "docs": "https://suprsonic.ai/docs/api"
+  }
+}

@@ -1,0 +1,4 @@
+provider,pricing_model,price_per_1k,monthly_minimum,failed_call_cost,unified_multimodal
+Suprsonic (/v1/scrape fast),"Prepaid balance or non-expiring packs ($9-$2,500)",$1.00 / 1k (volume balance) or 1 credit,$0,$0,"Yes (20+ tools, 1 key)"
+Suprsonic (/v1/scrape browser),Prepaid balance or non-expiring packs,$5.00 / 1k (volume balance) or 3 credits,$0,$0,"Yes (20+ tools, 1 key)"
+Standalone JS Scraper APIs,Monthly seat/tier subscription,$1.00 to $10.00 / 1k (tier-dependent),$19 to $99 / mo,Often billed on timeout/block,No (scrape only)
