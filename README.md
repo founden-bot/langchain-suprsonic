@@ -23,7 +23,23 @@ result = load_source_page.invoke({"url": "https://www.python.org/downloads/"})
 print(result["data"]["title"], result["request_id"], result["credits_used"])
 ```
 
-For recurring production requests, add credits to the same account once, with no subscription, and they never expire: [$9 for 500 credits](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader) or [$25 for 2,000](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader) (each link opens checkout after you sign in), or [choose a monthly plan](https://suprsonic.ai/plans?utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader). Then rerun the command with the same key. Check the request and its credit charge in your API dashboard.
+For recurring production requests, add credits to the same account once, with no subscription, and they never expire (instant Stripe checkout with automatic invoice PDF): [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader), [$25 Builder Pack (2,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader), [$99 Pro Pack (9,000 credits, +10% bonus)](https://suprsonic.ai/get-api-key?buy_pack=pro_99&utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader), [$250 Growth Pack (23,000 credits, +15% bonus)](https://suprsonic.ai/get-api-key?buy_pack=volume_250&utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader), [$1,000 Scale Pack (96,000 credits, +20% bonus)](https://suprsonic.ai/get-api-key?buy_pack=volume_1000&utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader), or [choose a monthly plan](https://suprsonic.ai/plans?utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader). Then rerun the command with the same key. Check the request and its credit charge in your API dashboard.
+
+## Full 13-Tool LangChain & LangGraph Suite (`0.2.1+`)
+
+```python
+from langchain_suprsonic import get_suprsonic_tools, build_suprsonic_tool_node
+
+# All 13 StructuredTools: search (Web/Maps/News/Scholar), scrape, deep research,
+# company enrich, email find/verify, site intel, screenshot, transcribe, TTS,
+# image gen, video download (auto-polling), and SRT/VTT subtitles
+tools = get_suprsonic_tools()
+tool_node = build_suprsonic_tool_node()  # LangGraph ToolNode
+```
+
+## Keyless Pay-Per-Call (x402 & Stripe MPP)
+
+Need zero signup or API key for autonomous agents? All 26 capabilities are also live at [`https://suprsonic.ai/api/pay/*`](https://suprsonic.ai/pay-per-call) ($0.01 to $0.09/call in USDC on Base via x402 v2 or Tempo via Stripe MPP). Try it directly with `npx mppx https://suprsonic.ai/api/pay/search -X POST --data '{"query":"langchain"}'`.
 
 ## Find official release notes for an update monitor
 
@@ -54,12 +70,3 @@ Both factories return a LangChain `StructuredTool` you can add to an existing ag
 - [`b2b_lead_and_tech_audit_workflow.py`](https://github.com/founden-bot/langchain-suprsonic/blob/main/examples/b2b_lead_and_tech_audit_workflow.py): full LangChain `StructuredTool` pipeline for Google Maps local leads, company enrichment, website tech-stack audit, and email verification on one API key.
 
 See the [Suprsonic API reference](https://suprsonic.ai/docs/api) for current modes, credit costs, and error details.
-
-## 2026-2027 Open-Web API Benchmarks (Datasets & PDF Reports)
-
-Live-measured 2026-2027 latency, pricing, and stack-consolidation benchmark packages (JSON datasets, CSV tables, reproducible Python scripts, and house-styled PDF reports):
-
-- [**2026-2027 Web Scraping to Markdown API Benchmark (Suprsonic vs Fragmented Scrapers)**](https://github.com/founden-bot/langchain-suprsonic/tree/main/benchmarks/web-scraping-markdown-api-benchmark-2026) ([PDF Report](https://github.com/founden-bot/langchain-suprsonic/blob/main/benchmarks/web-scraping-markdown-api-benchmark-2026/web-scraping-markdown-api-benchmark-2026.pdf) | [JSON Dataset](https://github.com/founden-bot/langchain-suprsonic/blob/main/benchmarks/web-scraping-markdown-api-benchmark-2026/benchmark-data.json))
-- [**2026-2027 AI Search & Deep Research Grounding API Benchmark**](https://github.com/founden-bot/langchain-suprsonic/tree/main/benchmarks/ai-deep-research-grounding-api-benchmark-2026) ([PDF Report](https://github.com/founden-bot/langchain-suprsonic/blob/main/benchmarks/ai-deep-research-grounding-api-benchmark-2026/ai-deep-research-grounding-api-benchmark-2026.pdf) | [JSON Dataset](https://github.com/founden-bot/langchain-suprsonic/blob/main/benchmarks/ai-deep-research-grounding-api-benchmark-2026/benchmark-data.json))
-- [**2026-2027 Multimodal AI Agent API Stack Consolidation TCO Report (1 Key vs 6 Vendors)**](https://github.com/founden-bot/langchain-suprsonic/tree/main/benchmarks/multimodal-ai-agent-stack-consolidation-2026) ([PDF Report](https://github.com/founden-bot/langchain-suprsonic/blob/main/benchmarks/multimodal-ai-agent-stack-consolidation-2026/multimodal-ai-agent-stack-consolidation-2026.pdf) | [JSON Dataset](https://github.com/founden-bot/langchain-suprsonic/blob/main/benchmarks/multimodal-ai-agent-stack-consolidation-2026/benchmark-data.json))
-- [**2026-2027 Agent Builder Integration Benchmark: n8n, Dify, LangChain & Hosted MCP**](https://github.com/founden-bot/langchain-suprsonic/tree/main/benchmarks/n8n-dify-langchain-mcp-agent-tool-benchmark-2026) ([PDF Report](https://github.com/founden-bot/langchain-suprsonic/blob/main/benchmarks/n8n-dify-langchain-mcp-agent-tool-benchmark-2026/n8n-dify-langchain-mcp-agent-tool-benchmark-2026.pdf) | [JSON Dataset](https://github.com/founden-bot/langchain-suprsonic/blob/main/benchmarks/n8n-dify-langchain-mcp-agent-tool-benchmark-2026/benchmark-data.json))
