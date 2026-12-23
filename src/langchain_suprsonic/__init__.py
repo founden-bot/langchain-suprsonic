@@ -64,7 +64,7 @@ def source_search_tool(api_key: str | None = None) -> StructuredTool:
 
 
 def get_suprsonic_tools(api_key: str | None = None, base_url: str = "https://suprsonic.ai") -> list[StructuredTool]:
-    """Return all 13 Suprsonic StructuredTools (search, scrape, research, enrich, email, site intel, screenshot, video download, subtitles, transcribe, TTS, image gen)."""
+    """Return all 15 Suprsonic StructuredTools (search, scrape, research, enrich, email, site intel, screenshot, video info/captions, video download, video watch, subtitles, transcribe, TTS, image gen)."""
     key = _key(api_key)
 
     def suprsonic_search(query: str, mode: str = "serp", vertical: str = "web", num_results: int = 5, country: str = "us") -> dict[str, Any]:
@@ -122,10 +122,46 @@ def get_suprsonic_tools(api_key: str | None = None, base_url: str = "https://sup
         with Suprsonic(key, base_url=base_url, client_name=CLIENT_NAME) as client:
             return _result(client.generate_image(prompt=prompt, aspect_ratio=aspect_ratio))
 
+    def suprsonic_video_info(
+        url: str,
+        captions: str | None = None,
+        caption_times: bool = False,
+        max_videos: int | None = None,
+    ) -> dict[str, Any]:
+        """Get one video's details and YouTube/TikTok captions (1 credit, 0 when none), or list a channel, playlist, or account."""
+        with Suprsonic(key, base_url=base_url, client_name=CLIENT_NAME) as client:
+            return _result(
+                client.video_info(
+                    url=url,
+                    captions=captions,
+                    caption_times=caption_times,
+                    max_videos=max_videos,
+                )
+            )
+
     def suprsonic_video_download(url: str, quality: str = "720", format: str = "mp4", wait: bool = True) -> dict[str, Any]:
         """Download a public video or extract MP3/M4A audio via Suprsonic (auto-polls async jobs when wait=True)."""
         with Suprsonic(key, base_url=base_url, client_name=CLIENT_NAME) as client:
             return _result(client.video_download(url=url, quality=quality, format=format, wait=wait))
+
+    def suprsonic_video_watch(
+        url: str,
+        start_seconds: int = 0,
+        end_seconds: float | None = None,
+        frames: int = 24,
+        language: str | None = None,
+    ) -> dict[str, Any]:
+        """Watch a video from its link: time-stamped frames and transcript via Suprsonic."""
+        with Suprsonic(key, base_url=base_url, client_name=CLIENT_NAME) as client:
+            return _result(
+                client.video_watch(
+                    url=url,
+                    start_seconds=start_seconds,
+                    end_seconds=end_seconds,
+                    frames=frames,
+                    language=language,
+                )
+            )
 
     def suprsonic_subtitles(audio_url: str, language: str = "en", format: str = "srt") -> dict[str, Any]:
         """Generate SRT or VTT subtitles from an audio or video URL via Suprsonic."""
@@ -146,13 +182,15 @@ def get_suprsonic_tools(api_key: str | None = None, base_url: str = "https://sup
             suprsonic_transcribe,
             suprsonic_tts,
             suprsonic_generate_image,
+            suprsonic_video_info,
             suprsonic_video_download,
+            suprsonic_video_watch,
             suprsonic_subtitles,
         )
     ]
 
 
 def build_suprsonic_tool_node(api_key: str | None = None, base_url: str = "https://suprsonic.ai") -> Any:
-    """Return a ready-to-wire langgraph.prebuilt.ToolNode holding all 13 Suprsonic tools."""
+    """Return a ready-to-wire langgraph.prebuilt.ToolNode holding all 15 Suprsonic tools."""
     from langgraph.prebuilt import ToolNode  # type: ignore[import-not-found]
     return ToolNode(get_suprsonic_tools(api_key=api_key, base_url=base_url))

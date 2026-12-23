@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langchain-suprsonic"
-version = "0.2.1"
-description = "Full 13-tool Suprsonic suite for LangChain & LangGraph: web search, Google Maps, scraping, deep research, enrichment, email verify, video download, SRT/VTT subtitles, transcription, TTS, and AI images on one API key."
+version = "0.2.2"
+description = "Full 15-tool Suprsonic suite for LangChain & LangGraph: web search, Google Maps, scraping, deep research, enrichment, email verify, YouTube/TikTok captions, video download & watch, SRT/VTT subtitles, transcription, TTS, and AI images on one API key."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-dependencies = ["langchain-core>=1,<2", "suprsonic>=0.3.14,<1"]
+dependencies = ["langchain-core>=1,<2", "suprsonic>=0.3.15,<1"]
 
 [project.optional-dependencies]
 langgraph = ["langgraph>=0.2"]
