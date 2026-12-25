@@ -13,6 +13,9 @@ __all__ = [
     "source_search_tool",
     "get_suprsonic_tools",
     "build_suprsonic_tool_node",
+    "YoutubeAudioLoader",
+    "YoutubeLoader",
+    "VideoTranscriptLoader",
 ]
 
 try:
@@ -194,3 +197,6 @@ def build_suprsonic_tool_node(api_key: str | None = None, base_url: str = "https
     """Return a ready-to-wire langgraph.prebuilt.ToolNode holding all 15 Suprsonic tools."""
     from langgraph.prebuilt import ToolNode  # type: ignore[import-not-found]
     return ToolNode(get_suprsonic_tools(api_key=api_key, base_url=base_url))
+
+
+from .loaders import VideoTranscriptLoader, YoutubeAudioLoader, YoutubeLoader  # noqa: E402

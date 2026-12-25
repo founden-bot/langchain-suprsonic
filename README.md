@@ -1,6 +1,41 @@
-# Suprsonic tools for LangChain
+# Suprsonic tools and cloud-safe YouTube loaders for LangChain
 
-One Suprsonic API key and one non-expiring credit balance pay for web scraping and Google search (Web, News, Maps, Shopping, Scholar), audio and YouTube transcription, voice (text to speech), image generation, tech stack lookups, and B2B company/email enrichment. Load source pages, run multi-modal media workflows, or qualify B2B leads from one key without juggling separate vendor subscriptions.
+One Suprsonic API key and one non-expiring credit balance give LangChain and LangGraph cloud-safe `YoutubeAudioLoader`, `YoutubeLoader`, and `VideoTranscriptLoader` drop-ins plus 15 agent tools (web scraping, Google search and Maps, audio and YouTube transcription, text to speech, image generation, tech stack lookups, and B2B company/email enrichment).
+
+## Fix `YoutubeAudioLoader` and `YoutubeLoader` blocked on cloud servers (`0.2.3+`)
+
+`langchain_community`'s `YoutubeAudioLoader` (backed by `yt-dlp`) and `YoutubeLoader` (backed by `youtube-transcript-api`) work on a laptop and fail on AWS, GCP, Azure, Render, Railway, and Docker with `"Sign in to confirm you're not a bot"` or `IpBlocked`. Swap the import to `langchain_suprsonic` to route downloads and captions through Suprsonic with zero cookies, zero residential proxies, and zero FFmpeg on your server:
+
+```python
+from langchain_community.document_loaders.generic import GenericLoader
+from langchain_community.document_loaders.parsers import OpenAIWhisperParser
+from langchain_suprsonic import YoutubeAudioLoader
+
+# 2 credits per M4A/MP3 audio file ($0.036 at $9/500 credits), 0 when a video fails
+loader = GenericLoader(
+    YoutubeAudioLoader(["https://www.youtube.com/watch?v=arj7oStGLkU"], save_dir="audio"),
+    OpenAIWhisperParser(),
+)
+docs = loader.load()
+```
+
+Or load existing captions directly as LangChain `Document` objects (1 credit, 0 when no captions exist; set `transcribe_if_no_captions=True` to fall back to speech-to-text):
+
+```python
+from langchain_suprsonic import YoutubeLoader, VideoTranscriptLoader
+
+docs = YoutubeLoader.from_youtube_url(
+    "https://www.youtube.com/watch?v=arj7oStGLkU",
+    language=("en",),
+    add_video_info=True,
+).load()
+
+# Works across YouTube, TikTok, Instagram Reels, Facebook Live, and X:
+multi_docs = VideoTranscriptLoader([
+    "https://www.youtube.com/watch?v=arj7oStGLkU",
+    "https://www.tiktok.com/@nasa/video/7720719284049022221",
+]).load()
+```
 
 ## Load a source page for a documentation assistant
 
@@ -25,12 +60,12 @@ print(result["data"]["title"], result["request_id"], result["credits_used"])
 
 For recurring production requests, add credits to the same account once, with no subscription, and they never expire (instant Stripe checkout with automatic invoice PDF): [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader), [$25 Builder Pack (2,000 credits)](https://suprsonic.ai/get-api-key?buy_pack=builder_2000&utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader), [$99 Pro Pack (9,000 credits, +10% bonus)](https://suprsonic.ai/get-api-key?buy_pack=pro_99&utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader), [$250 Growth Pack (23,000 credits, +15% bonus)](https://suprsonic.ai/get-api-key?buy_pack=volume_250&utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader), [$1,000 Scale Pack (96,000 credits, +20% bonus)](https://suprsonic.ai/get-api-key?buy_pack=volume_1000&utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader), or [choose a monthly plan](https://suprsonic.ai/plans?utm_source=langchain&utm_medium=example&utm_campaign=source-page-loader). Then rerun the command with the same key. Check the request and its credit charge in your API dashboard.
 
-## Full 13-Tool LangChain & LangGraph Suite (`0.2.1+`)
+## Full 15-Tool LangChain & LangGraph Suite (`0.2.3+`)
 
 ```python
 from langchain_suprsonic import get_suprsonic_tools, build_suprsonic_tool_node
 
-# All 13 StructuredTools: search (Web/Maps/News/Scholar), scrape, deep research,
+# All 15 StructuredTools: search (Web/Maps/News/Scholar), scrape, deep research,
 # company enrich, email find/verify, site intel, screenshot, transcribe, TTS,
 # image gen, video info & YouTube/TikTok captions (1 credit, 0 when none), video watch, video download (auto-polling), and SRT/VTT subtitles
 tools = get_suprsonic_tools()
