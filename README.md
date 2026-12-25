@@ -74,7 +74,7 @@ tool_node = build_suprsonic_tool_node()  # LangGraph ToolNode
 
 ## Keyless Pay-Per-Call (x402 & Stripe MPP)
 
-Need zero signup or API key for autonomous agents? All 26 capabilities are also live at [`https://suprsonic.ai/api/pay/*`](https://suprsonic.ai/pay-per-call) ($0.01 to $0.09/call in USDC on Base via x402 v2 or Tempo via Stripe MPP). Try it directly with `npx mppx https://suprsonic.ai/api/pay/search -X POST --data '{"query":"langchain"}'`.
+Need zero signup or API key for autonomous agents? All 28 capabilities (including video download & clip cutting, video ad creative breakdown, timestamped video watch, subtitles, transcription, search, scrape, and enrichment) are also live at [`https://suprsonic.ai/api/pay/*`](https://suprsonic.ai/pay-per-call) ($0.01 to $0.18/call in USDC on Base via x402 v2 or Tempo via Stripe MPP). Try it directly with `npx mppx https://suprsonic.ai/api/pay/search -X POST --data '{"query":"langchain"}'`.
 
 ## Find official release notes for an update monitor
 
