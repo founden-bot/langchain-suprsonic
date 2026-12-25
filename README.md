@@ -105,3 +105,12 @@ Both factories return a LangChain `StructuredTool` you can add to an existing ag
 - [`b2b_lead_and_tech_audit_workflow.py`](https://github.com/founden-bot/langchain-suprsonic/blob/main/examples/b2b_lead_and_tech_audit_workflow.py): full LangChain `StructuredTool` pipeline for Google Maps local leads, company enrichment, website tech-stack audit, and email verification on one API key.
 
 See the [Suprsonic API reference](https://suprsonic.ai/docs/api) for current modes, credit costs, and error details.
+
+## Live Browser Tools, Agent Skills & Hugging Face Spaces
+
+Try Suprsonic capabilities directly in your browser (25 free credits on signup, no card; failed calls cost $0; keyless x402 & Stripe MPP available from `$0.01-$0.18/call`):
+
+- **Web Data & Enrichment:** [Email Verifier](https://suprsonic.ai/email-verifier), [Work Email Finder](https://suprsonic.ai/email-finder), [Phone Validator](https://suprsonic.ai/phone-validator), [Google Maps Scraper](https://suprsonic.ai/google-maps-scraper), [Company Enrichment](https://suprsonic.ai/company-enrichment), [Website Screenshot](https://suprsonic.ai/website-screenshot)
+- **Video, Audio & Media:** [TikTok Downloader](https://suprsonic.ai/tiktok-video-downloader), [Facebook Downloader](https://suprsonic.ai/facebook-video-downloader), [Video Clipper](https://suprsonic.ai/video-clipper), [Subtitle Generator](https://suprsonic.ai/subtitle-generator), [Video to Frames](https://suprsonic.ai/video-to-frames), [Audio Transcriber](https://suprsonic.ai/audio-transcriber), [Background Remover](https://suprsonic.ai/background-remover)
+- **Document AI:** [Invoice OCR Parser](https://suprsonic.ai/invoice-parser), [File Converter](https://suprsonic.ai/file-converter), [JSON Extractor](https://suprsonic.ai/json-extractor)
+- **Ecosystem:** [14 Agent Skills](https://github.com/founden-bot/suprsonic-skills) | [20 Live Hugging Face Spaces](https://huggingface.co/suprsonic) | [n8n Verified Node & 9 Blueprints](https://github.com/founden-bot/n8n-suprsonic-workflows)
