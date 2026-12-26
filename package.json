@@ -1,0 +1,61 @@
+{
+  "name": "langchain-suprsonic",
+  "version": "0.1.4",
+  "description": "Cloud-safe YoutubeLoader, VideoTranscriptLoader and Suprsonic tools for LangChain.js and LangGraph.js: YouTube/TikTok/Instagram transcripts and video downloads without cloud bot blocks, plus Google search, scraping, research, enrichment, email verification, screenshots, images and transcription on one API key.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/write-version.mjs && tsc",
+    "test": "node --test test/*.test.*js",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "suprsonic-ai-sdk": "^0.1.11"
+  },
+  "peerDependencies": {
+    "@langchain/core": ">=0.3.0"
+  },
+  "devDependencies": {
+    "@langchain/core": "^1.5.4",
+    "@langchain/langgraph": "^1.8.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  },
+  "keywords": [
+    "langchain",
+    "langchainjs",
+    "langgraph",
+    "langgraphjs",
+    "langchain-tools",
+    "agent-tools",
+    "tools",
+    "web-search",
+    "google-search",
+    "google-maps",
+    "web-scraping",
+    "email-finder",
+    "email-verification",
+    "company-enrichment",
+    "suprsonic"
+  ],
+  "homepage": "https://suprsonic.ai/integrations/langchain-js?utm_source=npm&utm_medium=package&utm_campaign=langchain_js",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/langchain-suprsonic.git"
+  }
+}
