@@ -4,14 +4,14 @@ build-backend = "hatchling.build"
 
 [project]
 name = "langchain-suprsonic"
-version = "0.2.3"
+version = "0.2.5"
 description = "Cloud-safe YoutubeAudioLoader, YoutubeLoader, VideoTranscriptLoader and 15 Suprsonic tools for LangChain & LangGraph: YouTube/TikTok/Instagram video & audio, transcripts, web search, Google Maps, scraping, research, enrichment, TTS and images on one API key."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 keywords = ["langchain", "langgraph", "youtube-audio-loader", "youtube-loader", "youtube-transcript", "whisper", "video-downloader", "web-scraping", "serp-api", "suprsonic"]
-dependencies = ["langchain-core>=1,<2", "suprsonic>=0.3.15,<1"]
+dependencies = ["langchain-core>=1,<2", "suprsonic>=0.3.21,<1"]
 
 [project.optional-dependencies]
 langgraph = ["langgraph>=0.2"]
@@ -22,3 +22,4 @@ Pricing = "https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=pypi
 Pay-Per-Call = "https://suprsonic.ai/pay-per-call"
 Documentation = "https://github.com/founden-bot/langchain-suprsonic#readme"
 Repository = "https://github.com/founden-bot/langchain-suprsonic"
+Playground = "https://suprsonic.ai/playground"
