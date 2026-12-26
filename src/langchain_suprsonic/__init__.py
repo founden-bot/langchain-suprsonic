@@ -1,6 +1,7 @@
 """Suprsonic tools for LangChain and LangGraph."""
 
 import os
+from pathlib import Path
 from importlib.metadata import PackageNotFoundError, version
 from typing import Any
 
@@ -26,10 +27,22 @@ except PackageNotFoundError:  # a source checkout that was never installed
 CLIENT_NAME = f"langchain-suprsonic/{_VERSION}"
 
 
+def _saved_key() -> str:
+    try:
+        root = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+        return (root / "suprsonic" / "key").read_text(encoding="utf-8").strip()
+    except (OSError, ValueError, RuntimeError):
+        return ""
+
+
 def _key(api_key: str | None) -> str:
-    key = (api_key if api_key is not None else os.getenv("SUPRSONIC_API_KEY", "")).strip()
+    key = (api_key if api_key is not None else (os.getenv("SUPRSONIC_API_KEY") or _saved_key())).strip()
     if not key:
-        raise ValueError("Set SUPRSONIC_API_KEY to a key from your Suprsonic API dashboard.")
+        raise ValueError(
+            "Suprsonic API key is required. Run `uvx suprsonic login` (25 free credits, no card, saves "
+            "~/.config/suprsonic/key) or set SUPRSONIC_API_KEY from "
+            "https://suprsonic.ai/get-api-key?utm_source=pypi&utm_medium=langchain."
+        )
     return key
 
 
